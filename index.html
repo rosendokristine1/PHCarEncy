@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Philippine Car Encyclopedia — The definitive guide to cars, brands, and technology in the Philippines." />
+  <title>Philippine Car Encyclopedia</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════ -->
+  <nav id="navbar">
+    <div class="nav-logo" data-page="home">
+      <span class="logo-flag">🇵🇭</span>
+      <span class="logo-main">PH</span>
+      <span class="logo-divider"></span>
+      <span class="logo-accent">CAR</span>
+    </div>
+
+    <div class="nav-links" id="navLinks">
+      <button class="nav-link" data-page="home">Home</button>
+      <button class="nav-link" data-page="brands">Brands</button>
+      <button class="nav-link" data-page="models">Models</button>
+      <button class="nav-link" data-page="compare">Compare</button>
+      <button class="nav-link" data-page="technologies">Tech</button>
+      <button class="nav-link" data-page="guides">Guides</button>
+      <button class="nav-link" data-page="news">News</button>
+      <button class="nav-link" data-page="faq">FAQ</button>
+      <button class="nav-link nav-cta" data-page="compare">⚡ Compare</button>
+    </div>
+
+    <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="nav-mobile" id="navMobile">
+    <button class="nav-link" data-page="home">🏠 Home</button>
+    <button class="nav-link" data-page="brands">🏷️ Brands</button>
+    <button class="nav-link" data-page="models">🚗 Models</button>
+    <button class="nav-link" data-page="compare">⚖️ Compare</button>
+    <button class="nav-link" data-page="technologies">⚡ Technologies</button>
+    <button class="nav-link" data-page="guides">📖 Guides</button>
+    <button class="nav-link" data-page="news">📰 News</button>
+    <button class="nav-link" data-page="faq">❓ FAQ</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: HOME
+  ═══════════════════════════════════════════ -->
+  <div class="page active" id="page-home">
+
+    <!-- Hero -->
+    <section id="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-grid-lines"></div>
+      <div class="hero-giant-text">CAR</div>
+
+      <div class="container hero-content">
+        <div class="hero-eyebrow">🇵🇭 The Philippines' Definitive Auto Reference</div>
+
+        <h1 class="hero-title">
+          Philippine<br>
+          <span class="accent">Car</span>
+          Encyclopedia
+        </h1>
+
+        <p class="hero-subtitle">
+          Your complete guide to every car brand, model, and technology available in the Philippine market — with expert advice tailored to local roads, flooding, and real-world conditions.
+        </p>
+
+        <!-- Hero Search -->
+        <div class="hero-search-wrap" style="position:relative;">
+          <div class="search-bar">
+            <input type="text" id="heroSearch" placeholder="Search brands, models, technologies…" autocomplete="off" />
+            <button onclick="doHeroSearch()">Search</button>
+          </div>
+          <div class="search-results-dropdown" id="heroDropdown"></div>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-page="models">Browse All Models</button>
+          <button class="btn btn-ghost" data-page="brands">Explore Brands</button>
+          <button class="btn btn-ghost" data-page="compare">⚖️ Compare Cars</button>
+        </div>
+
+        <div class="hero-stats" id="heroStats">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Brands -->
+    <section class="section" style="background: var(--black-2); border-top:1px solid var(--border);">
+      <div class="container">
+        <div class="section-label">Top Brands</div>
+        <h2 class="section-title">Trusted <em>Brands</em></h2>
+        <p class="section-sub">From Japanese reliability leaders to bold Korean newcomers — every major brand in the PH market.</p>
+        <div class="grid-4" id="homeBrandsGrid"></div>
+        <div style="text-align:center; margin-top:36px;">
+          <button class="btn btn-ghost" data-page="brands">View All Brands →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Models -->
+    <section class="section">
+      <div class="container">
+        <div class="section-label">Editor's Picks</div>
+        <h2 class="section-title">Featured <em>Models</em></h2>
+        <p class="section-sub">Hand-picked vehicles that define their segments in the Philippine market.</p>
+        <div class="grid-auto" id="homeFeaturedGrid"></div>
+        <div style="text-align:center; margin-top:36px;">
+          <button class="btn btn-ghost" data-page="models">Browse All Models →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technologies Teaser -->
+    <section class="section section-sm" style="background:var(--black-2); border-top:1px solid var(--border);">
+      <div class="container">
+        <div class="section-label">Engine & Safety</div>
+        <h2 class="section-title">Latest <em>Technologies</em></h2>
+        <p class="section-sub">Understand VTEC, VVT-i, Toyota Safety Sense, and every major tech powering today's PH market vehicles.</p>
+        <div class="grid-3" id="homeTechGrid"></div>
+        <div style="text-align:center; margin-top:36px;">
+          <button class="btn btn-ghost" data-page="technologies">Explore All Tech →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA / Guides -->
+    <section class="section">
+      <div class="container">
+        <div class="section-label">Buyer Education</div>
+        <h2 class="section-title">Beginner <em>Guides</em></h2>
+        <p class="section-sub">Everything a Filipino car buyer needs to know — from choosing your first car to understanding diesel vs gasoline.</p>
+        <div class="grid-3" id="homeGuidesGrid"></div>
+        <div style="text-align:center; margin-top:36px;">
+          <button class="btn btn-ghost" data-page="guides">All Guides →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- News Teaser -->
+    <section class="section section-sm" style="background:var(--black-2); border-top:1px solid var(--border);">
+      <div class="container">
+        <div class="section-label">Latest Updates</div>
+        <h2 class="section-title">PH Auto <em>News</em></h2>
+        <div class="grid-3" id="homeNewsGrid"></div>
+        <div style="text-align:center; margin-top:36px;">
+          <button class="btn btn-ghost" data-page="news">All News →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand-name">PH<span>CAR</span></div>
+            <p class="footer-desc">The definitive Philippine car encyclopedia — expert guidance for every Filipino car buyer, driver, and enthusiast.</p>
+            <div class="footer-social">
+              <div class="footer-social-link">🐦</div>
+              <div class="footer-social-link">📘</div>
+              <div class="footer-social-link">📷</div>
+              <div class="footer-social-link">▶️</div>
+            </div>
+          </div>
+          <div>
+            <div class="footer-col-title">Explore</div>
+            <div class="footer-links">
+              <button class="footer-link" data-page="brands">All Brands</button>
+              <button class="footer-link" data-page="models">All Models</button>
+              <button class="footer-link" data-page="compare">Compare Cars</button>
+              <button class="footer-link" data-page="technologies">Technologies</button>
+            </div>
+          </div>
+          <div>
+            <div class="footer-col-title">Learn</div>
+            <div class="footer-links">
+              <button class="footer-link" data-page="guides">Buyer Guides</button>
+              <button class="footer-link" data-page="faq">FAQ</button>
+              <button class="footer-link" data-page="news">Latest News</button>
+            </div>
+          </div>
+          <div>
+            <div class="footer-col-title">Tools</div>
+            <div class="footer-links">
+              <button class="footer-link" data-page="compare">Car Comparison</button>
+              <button class="footer-link" data-page="models">Filter by Budget</button>
+              <button class="footer-link" data-page="models">Filter by Type</button>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-copy">© 2025 <span>Philippine Car Encyclopedia</span>. For informational purposes only.</div>
+          <div class="footer-copy">Built with 🇵🇭 passion for Filipino drivers.</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: BRANDS
+  ═══════════════════════════════════════════ -->
+  <div class="page" id="page-brands">
+    <div class="section">
+      <div class="container">
+        <div class="section-label">All Manufacturers</div>
+        <h1 class="section-title">Car <em>Brands</em></h1>
+        <p class="section-sub">Every major automotive brand available in the Philippine market — with history, reputation, pros, and cons.</p>
+
+        <!-- Country Filter -->
+        <div class="filter-pills" id="brandCountryFilter"></div>
+
+        <div class="grid-4" id="brandsGrid"></div>
+      </div>
+    </div>
+    <footer>
+      <div class="container">
+        <div class="footer-bottom">
+          <div class="footer-copy">© 2025 <span>Philippine Car Encyclopedia</span></div>
+          <button class="footer-link" data-page="home">← Back to Home</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: BRAND DETAIL
+  ═══════════════════════════════════════════ -->
+  <div class="page" id="page-brand-detail">
+    <div id="brandDetailContent"></div>
+    <footer>
+      <div class="container">
+        <div class="footer-bottom">
+          <div class="footer-copy">© 2025 <span>Philippine Car Encyclopedia</span></div>
+          <button class="footer-link" data-page="brands">← All Brands</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: MODELS
+  ═══════════════════════════════════════════ -->
+  <div class="page" id="page-models">
+    <div class="section">
+      <div class="container">
+        <div class="section-label">Full Lineup</div>
+        <h1 class="section-title">All <em>Models</em></h1>
+        <p class="section-sub" id="modelsCount">Browse every car model available in the Philippines.</p>
+
+        <!-- Search + Sort -->
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:20px; align-items:center;">
+          <div class="search-bar" style="flex:1; min-width:220px;">
+            <input type="text" id="modelsSearch" placeholder="Search models…" autocomplete="off" />
+            <button onclick="filterModels()">Go</button>
+          </div>
+          <select class="form-select" id="modelsSort" style="width:auto; background:var(--surface); border:1px solid var(--border); color:var(--text); padding:12px 16px; border-radius:var(--r); outline:none;" onchange="filterModels()">
+            <option value="name">Sort: Name A–Z</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="brand">Brand</option>
+          </select>
+        </div>
+
+        <!-- Category Pills -->
+        <div class="filter-pills" id="categoryFilter"></div>
+
+        <!-- Fuel Type Pills -->
+        <div class="filter-pills" id="fuelFilter"></div>
+
+        <!-- Brand Pills -->
+        <div class="filter-pills" id="modelBrandFilter" style="margin-bottom:36px;"></div>
+
+        <div class="grid-auto" id="modelsGrid"></div>
+      </div>
+    </div>
+    <footer>
+      <div class="container">
+        <div class="footer-bottom">
+          <div class="footer-copy">© 2025 <span>Philippine Car Encyclopedia</span></div>
+          <button class="footer-link" data-page="home">← Home</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: MODEL DETAIL
+  ═══════════════════════════════════════════ -->
+  <div class="page" id="page-model-detail">
+    <div id="modelDetailContent"></div>
+    <footer>
+      <div class="container">
+        <div class="footer-bottom">
+          <div class="footer-copy">© 2025 <span>Philippine Car Encyclopedia</span></div>
+          <button class="footer-link" data-page="models">← All Models</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: COMPARE
+  ═══════════════════════════════════════════ -->
+  <div class="page" id="page-compare">
+    <div class="section">
+      <div class="container">
+        <div class="section-label">Side-by-Side</div>
+        <h1 class="section-title">Compare <em>Cars</em></h1>
+        <p class="section-sub">Select up to 3 vehicles to compare specifications, pricing, and features side-by-side.</p>
+
+        <!-- Selectors -->
+        <div class="compare-selectors" id="compareSelectors"></div>
+
+        <div style="text-align:center; margin-bottom:36px;">
+          <button class="btn btn-primary" onclick="buildComparisonTable()">⚖️ Compare Now</button>
+          <button class="btn btn-ghost" onclick="clearComparison()" style="margin-left:12px;">Clear All</button>
+        </div>
+
+        <div id="compareResult"></div>
+      </div>
+    </div>
+    <footer>
+      <div class="container">
+        <div class="footer-bottom">
+          <div class="footer-copy">© 2025 <span>Philippine Car Encyclopedia</span></div>
+          <button class="footer-link" data-page="home">← Home</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: TECHNOLOGIES
+  ═══════════════════════════════════════════ -->
+  <div class="page" id="page-technologies">
+    <div class="section">
+      <div class="container">
+        <div class="section-label">Engineering Excellence</div>
+        <h1 class="section-title">Car <em>Technologies</em></h1>
+        <p class="section-sub">Every major powertrain and safety technology available in Philippine market vehicles — explained in detail.</p>
+
+        <!-- Category filter -->
+        <div class="filter-pills" id="techCategoryFilter"></div>
+
+        <div class="grid-3" id="techGrid"></div>
+      </div>
+    </div>
+    <footer>
+      <div class="container">
+        <div class="footer-bottom">
+          <div class="footer-copy">© 2025 <span>Philippine Car Encyclopedia</span></div>
+          <button class="footer-link" data-page="home">← Home</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: TECHNOLOGY DETAIL
+  ═══════════════════════════════════════════ -->
+  <div class="page" id="page-tech-detail">
+    <div id="techDetailContent"></div>
+    <footer>
+      <div class="container">
+        <div class="footer-bottom">
+          <div class="footer-copy">© 2025 <span>Philippine Car Encyclopedia</span></div>
+          <button class="footer-link" data-page="technologies">← Technologies</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: GUIDES
+  ═══════════════════════════════════════════ -->
+  <div class="page" id="page-guides">
+    <div class="section">
+      <div class="container">
+        <div class="section-label">Buyer Education</div>
+        <h1 class="section-title">Car <em>Guides</em></h1>
+        <p class="section-sub">Expert advice written specifically for Filipino car buyers, drivers, and enthusiasts navigating the Philippine automotive market.</p>
+        <div class="grid-3" id="guidesGrid"></div>
+      </div>
+    </div>
+    <footer>
+      <div class="container">
+        <div class="footer-bottom">
+          <div class="footer-copy">© 2025 <span>Philippine Car Encyclopedia</span></div>
+          <button class="footer-link" data-page="home">← Home</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: GUIDE DETAIL
+  ═══════════════════════════════════════════ -->
+  <div class="page" id="page-guide-detail">
+    <div id="guideDetailContent"></div>
+    <footer>
+      <div class="container">
+        <div class="footer-bottom">
+          <div class="footer-copy">© 2025 <span>Philippine Car Encyclopedia</span></div>
+          <button class="footer-link" data-page="guides">← All Guides</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: FAQ
+  ═══════════════════════════════════════════ -->
+  <div class="page" id="page-faq">
+    <div class="section">
+      <div class="container" style="max-width:860px;">
+        <div class="section-label">Common Questions</div>
+        <h1 class="section-title">Frequently Asked <em>Questions</em></h1>
+        <p class="section-sub">The most common questions Filipino car buyers and owners have — answered by automotive experts.</p>
+        <div id="faqAccordion"></div>
+      </div>
+    </div>
+    <footer>
+      <div class="container">
+        <div class="footer-bottom">
+          <div class="footer-copy">© 2025 <span>Philippine Car Encyclopedia</span></div>
+          <button class="footer-link" data-page="home">← Home</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: NEWS
+  ═══════════════════════════════════════════ -->
+  <div class="page" id="page-news">
+    <div class="section">
+      <div class="container">
+        <div class="section-label">Philippine Auto Industry</div>
+        <h1 class="section-title">Latest <em>News</em></h1>
+        <p class="section-sub">The latest automotive news, launches, and industry updates from the Philippine market.</p>
+        <div class="grid-3" id="newsGrid"></div>
+      </div>
+    </div>
+    <footer>
+      <div class="container">
+        <div class="footer-bottom">
+          <div class="footer-copy">© 2025 <span>Philippine Car Encyclopedia</span></div>
+          <button class="footer-link" data-page="home">← Home</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: SEARCH RESULTS
+  ═══════════════════════════════════════════ -->
+  <div class="page" id="page-search">
+    <div class="section">
+      <div class="container">
+        <div class="section-label">Search</div>
+        <h1 class="section-title" id="searchResultsTitle">Results</h1>
+
+        <!-- Inline search bar on results page -->
+        <div class="search-bar" style="max-width:600px; margin-bottom:40px;" id="searchPageBar">
+          <input type="text" id="searchPageInput" placeholder="Search again…" autocomplete="off" />
+          <button onclick="doSearchPage()">Search</button>
+        </div>
+
+        <div id="searchResultsContent"></div>
+      </div>
+    </div>
+    <footer>
+      <div class="container">
+        <div class="footer-bottom">
+          <div class="footer-copy">© 2025 <span>Philippine Car Encyclopedia</span></div>
+          <button class="footer-link" data-page="home">← Home</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       GLOBAL UI
+  ═══════════════════════════════════════════ -->
+  <div id="toast"></div>
+
+  <button id="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
+
+  <!-- Data + App -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
